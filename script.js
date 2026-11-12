@@ -57,10 +57,10 @@ if (leadForm) {
 
 // Цены по достигнутому порогу объёма, без подарочных отзывов.
 function reviewUnitPrice(n) {
-  for (const [min, price] of [[1000,650],[500,700],[300,750],[200,800],[100,850],[50,900]]) {
+  for (const [min, price] of [[1000,550],[500,600],[300,650],[200,700],[100,750],[50,800]]) {
     if (n >= min) return price;
   }
-  return 950;
+  return 850;
 }
 // Калькулятор отзывов
 const cnt = document.getElementById("cnt");
@@ -76,8 +76,8 @@ if (cnt && cntVal && totalVal) {
     totalVal.textContent = (n * unit).toLocaleString("ru-RU") + " ₽";
     const unitVal = document.getElementById("unitVal");
     if (unitVal) unitVal.textContent = "по " + unit + " ₽ за отзыв";
-    if (giftVal) giftVal.textContent = unit < 950
-      ? "экономия " + (n * (950 - unit)).toLocaleString("ru-RU") + " ₽ относительно цены 950 ₽/шт"
+    if (giftVal) giftVal.textContent = unit < 850
+      ? "экономия " + (n * (850 - unit)).toLocaleString("ru-RU") + " ₽ относительно цены 850 ₽/шт"
       : "Скидка за объём: от 50 отзывов";
   };
   cnt.addEventListener("input", update);
