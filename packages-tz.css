@@ -11,7 +11,7 @@
   grid-template-areas:
     "kicker count unit price action"
     "name count unit price action"
-    "desc desc desc price action"
+    "desc desc desc . action"
     "anchor anchor anchor limit action"
     "includes includes includes limit action"
     "footnote footnote footnote footnote footnote";
@@ -28,18 +28,18 @@
 /* Подарочные Пакеты — светло-голубые, в тон логотипа (#548FE0); карточки строками, как в Бизнес-Пакетах */
 #packages .pack-grid-gift {
   grid-template-columns:minmax(0,1fr); gap:0;
-  background:#e3eefb; border:1px solid rgba(84,143,224,.45); border-radius:30px; overflow:hidden;
+  background:#548FE0; border:0; border-radius:30px; overflow:hidden;
 }
-#packages .pack-grid-gift > .pack-card { background:rgba(255,255,255,.5); border-bottom:1px solid rgba(84,143,224,.22); gap:8px 28px; }
+#packages .pack-grid-gift > .pack-card { background:rgba(255,255,255,.82); border-bottom:1px solid rgba(255,255,255,.6); gap:8px 28px; }
 #packages .pack-grid-gift > .pack-card:last-child { border-bottom:0; }
 #packages .pack-grid-gift .pack-description, #packages .pack-grid-gift .pack-count span { color:#3c6287; }
-#packages .pack-grid-gift .pack-card .btn { background:rgba(255,255,255,.66); border-color:#7ea6c9; color:#19354c; }
+#packages .pack-grid-gift .pack-card .btn { background:#fff; border-color:rgba(84,143,224,.65); color:#19354c; }
 @media(hover:hover) and (pointer:fine) {
-  #packages .pack-grid-gift .pack-card:hover .btn { background:#548FE0; border-color:#548FE0; color:#fff; }
+  #packages .pack-grid-gift .pack-card:hover .btn { background:#19354c; border-color:#19354c; color:#fff; }
 }
 /* текст карточки — по вертикальной середине строки */
 #packages .pack-card h3, #packages .pack-card .pack-description { align-self:center; }
-@media(max-width:720px) { #packages .pack-grid-gift { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:720px) { #packages .pack-grid-gift { grid-template-columns:minmax(0,1fr); } #packages .pack-count, #packages .pack-unit, #packages .pack-price { font-size:21px; } }
 
 /* CTA с текстом: в frost-теме кнопка была кругом 52px с font-size:0 и стрелкой */
 #packages .pack-card .btn {
@@ -52,20 +52,19 @@
 
 @media(max-width:899px) {
   #packages .pack-grid > .pack-card {
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);
     grid-template-areas:
-      "kicker kicker"
-      "name name"
-      "desc desc"
-      "includes includes"
-      "count unit"
-      "price price"
-      "anchor anchor"
-      "limit limit"
-      "action action"
-      "footnote footnote";
-    gap:7px 14px; padding:22px 18px;
+      "kicker kicker kicker"
+      "name name name"
+      "desc desc desc"
+      "includes includes includes"
+      "count unit price"
+      "limit limit limit"
+      "action action action"
+      "footnote footnote footnote";
+    gap:8px 14px; padding:22px 18px;
   }
+  #packages .pack-price { justify-self:start; border-top:0; padding-top:0; margin-top:0; }
   #packages .pack-card .btn { justify-self:stretch; width:100%; padding:13px 16px; }
   #packages .pack-limit { justify-self:start; text-align:left; }
   #packages .pack-lead { font-size:14px; margin-bottom:16px; }
