@@ -25,6 +25,22 @@
 #packages .pack-grid-large .pack-anchor { color:#bdd8eb; background:rgba(189,216,235,.12); }
 #packages .pack-grid-large .pack-limit { color:#9db9cd; }
 
+/* Подарочные Пакеты — светло-голубые, в тон логотипа (#548FE0); карточки строками, как в Бизнес-Пакетах */
+#packages .pack-grid-gift {
+  grid-template-columns:minmax(0,1fr); gap:0;
+  background:#e3eefb; border:1px solid rgba(84,143,224,.45); border-radius:30px; overflow:hidden;
+}
+#packages .pack-grid-gift > .pack-card { background:rgba(255,255,255,.5); border-bottom:1px solid rgba(84,143,224,.22); gap:8px 28px; }
+#packages .pack-grid-gift > .pack-card:last-child { border-bottom:0; }
+#packages .pack-grid-gift .pack-description, #packages .pack-grid-gift .pack-count span { color:#3c6287; }
+#packages .pack-grid-gift .pack-card .btn { background:rgba(255,255,255,.66); border-color:#7ea6c9; color:#19354c; }
+@media(hover:hover) and (pointer:fine) {
+  #packages .pack-grid-gift .pack-card:hover .btn { background:#548FE0; border-color:#548FE0; color:#fff; }
+}
+/* текст карточки — по вертикальной середине строки */
+#packages .pack-card h3, #packages .pack-card .pack-description { align-self:center; }
+@media(max-width:720px) { #packages .pack-grid-gift { grid-template-columns:minmax(0,1fr); } }
+
 /* CTA с текстом: в frost-теме кнопка была кругом 52px с font-size:0 и стрелкой */
 #packages .pack-card .btn {
   width:auto; height:auto; min-height:0; padding:12px 16px; border-radius:999px;
