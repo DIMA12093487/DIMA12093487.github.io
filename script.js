@@ -78,7 +78,7 @@ if (cnt && cntVal && totalVal) {
     if (unitVal) unitVal.textContent = "по " + unit + " ₽ за отзыв";
     if (giftVal) giftVal.textContent = unit < 850
       ? "экономия " + (n * (850 - unit)).toLocaleString("ru-RU") + " ₽ относительно цены 850 ₽/шт"
-      : "Скидка за объём: от 50 отзывов";
+      : "Экономия за объём: от 50 отзывов";
   };
   cnt.addEventListener("input", update);
   update();
@@ -94,12 +94,22 @@ function prepareReviewOrder(text) {
 document.querySelectorAll("[data-package-count]").forEach(link => {
   link.addEventListener("click", () => {
     const n = Number(link.dataset.packageCount);
+    const total = link.dataset.packageTotal ? Number(link.dataset.packageTotal) : n * reviewUnitPrice(n);
+    const unit = n > 0 ? Math.round(total / n) : reviewUnitPrice(n);
     cnt.value = n;
     cnt.dispatchEvent(new Event("input", {bubbles:true}));
-    prepareReviewOrder("пакет «" + link.dataset.packageName + "», " + n + " отзывов, " + reviewUnitPrice(n) + " ₽/шт, итого " + (n * reviewUnitPrice(n)).toLocaleString("ru-RU") + " ₽.");
+    if (link.dataset.packageTotal) {
+      totalVal.textContent = total.toLocaleString("ru-RU") + " ₽";
+      const unitVal = document.getElementById("unitVal");
+      if (unitVal) unitVal.textContent = "по " + unit + " ₽ за отзыв";
+      if (giftVal) giftVal.textContent = unit < 850
+        ? "экономия " + (n * (850 - unit)).toLocaleString("ru-RU") + " ₽ относительно цены 850 ₽/шт"
+        : "";
+    }
+    prepareReviewOrder("пакет «" + link.dataset.packageName + "», " + n + " отзывов, " + unit + " ₽/шт, итого " + total.toLocaleString("ru-RU") + " ₽.");
   });
 });
-document.querySelectorAll("[data-trial]").forEach(link => link.addEventListener("click", () => prepareReviewOrder("1 пробный отзыв бесплатно. Новый клиент; условия согласовать по карточке.")));
+document.querySelectorAll("[data-trial]").forEach(link => link.addEventListener("click", () => prepareReviewOrder("1 отзыв бесплатно и бесплатный разбор карточки. Новый клиент, без обязательств; условия согласуем по карточке.")));
 document.querySelectorAll("[data-order-calculator]").forEach(link => link.addEventListener("click", () => {
   const n = Number(cnt.value);
   prepareReviewOrder(n + " отзывов, " + reviewUnitPrice(n) + " ₽/шт, итого " + (n * reviewUnitPrice(n)).toLocaleString("ru-RU") + " ₽.");
