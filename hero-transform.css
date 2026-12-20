@@ -5,6 +5,7 @@
 .hero-transform-title{margin:0 0 16px;color:#46617a;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .hero-transform-deck{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:8px 10px 16px;isolation:isolate}
 .hero-transform-card{position:relative;min-width:0;margin:0;border-radius:19px;background:#1c1e22;box-shadow:0 0 0 2px #da6c7877,0 18px 36px -15px rgba(24,48,71,.4);animation:hero-example-float 4.2s ease-in-out infinite;transition:box-shadow .5s ease;--tilt:-5deg}
+.hero-transform-card:first-child{align-self:start}
 .hero-transform-card:nth-child(2){--tilt:5deg;margin-top:38px;align-self:start;animation-delay:-2.3s}
 .hero-transform-card:nth-child(3){--tilt:-2deg;grid-column:1/-1;width:calc(50% - 7px);justify-self:center;margin-top:-34px;animation-delay:-4.6s;z-index:2}
 .hero-transform-images{position:relative;overflow:hidden;border-radius:inherit;aspect-ratio:1022 / 1280}
