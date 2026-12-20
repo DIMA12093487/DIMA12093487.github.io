@@ -40,6 +40,8 @@
 }
 /* текст карточки — по вертикальной середине строки */
 #packages .pack-card h3, #packages .pack-card .pack-description { align-self:center; }
+/* блок цифр — наравне с кнопкой (у кнопки margin-top:auto, она прижата к низу строки) */
+#packages .pack-card .pack-count, #packages .pack-card .pack-unit, #packages .pack-card .pack-price { align-self:end; }
 @media(max-width:720px) { #packages .pack-grid-gift { grid-template-columns:minmax(0,1fr); } #packages .pack-count, #packages .pack-unit, #packages .pack-price { font-size:21px; } }
 
 /* CTA с текстом: в frost-теме кнопка была кругом 52px с font-size:0 и стрелкой */
