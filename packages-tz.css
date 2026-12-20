@@ -11,10 +11,7 @@
   grid-template-areas:
     "kicker count unit price action"
     "name count unit price action"
-    "desc desc desc . action"
-    "anchor anchor anchor limit action"
-    "includes includes includes limit action"
-    "footnote footnote footnote footnote footnote";
+    "desc count unit price action";
 }
 #packages .pack-includes { grid-area:includes; align-self:start; margin:0; padding:0 0 0 18px; font-size:13px; line-height:1.55; color:#5f7488; }
 #packages .pack-includes li { margin:3px 0; }
