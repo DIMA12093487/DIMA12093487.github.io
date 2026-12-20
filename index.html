@@ -209,7 +209,7 @@
               </div>
               <div class="calc-count"><span id="cntVal" hidden>3</span><span class="calc-unit">отзыва</span></div>
             </div>
-            <input type="range" id="cnt" class="calc-range" min="1" max="1000" value="3" step="1" aria-label="Количество отзывов">
+            <input type="range" id="cnt" class="calc-range" data-calc-range min="1" max="1000" value="50" step="10" aria-label="Количество отзывов">
             <div class="calc-scale" aria-hidden="true"><span>1</span><span>500</span><span>1 000</span></div>
             <div class="service-summary" aria-live="polite" aria-atomic="true">
               <span class="service-total-label">Стоимость</span>
@@ -225,6 +225,24 @@
       </div>
 
 
+    </div>
+  </section>
+
+  <!-- Калькулятор оценок перед пакетами -->
+  <section class="section packages-calc-section" id="packagesCalc">
+    <div class="wrap">
+      <h2>Калькулятор оценок</h2>
+      <p class="pack-lead">Потяни ползунок — покажу стоимость любого объёма. Чем больше отзывов, тем дешевле каждый</p>
+      <div class="pack-calc">
+        <div class="pack-calc-controls">
+          <input id="packCalcRange" type="range" class="calc-range" data-calc-range min="10" max="1000" value="50" step="10" aria-label="Количество отзывов">
+        </div>
+        <div class="pack-calc-row">
+          <div class="pack-calc-num"><span id="packCalcCount">50</span><small id="packCalcUnit">отзывов</small></div>
+          <div class="pack-calc-total"><span id="packCalcTotal">42 500 ₽</span><small id="packCalcUnitPrice">по 850 ₽ за отзыв</small></div>
+          <a href="#leadForm" class="btn btn-accent" id="packCalcOrder">Обсудить этот объём</a>
+        </div>
+      </div>
     </div>
   </section>
 

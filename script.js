@@ -114,3 +114,32 @@ document.querySelectorAll("[data-order-calculator]").forEach(link => link.addEve
   const n = Number(cnt.value);
   prepareReviewOrder(n + " отзывов, " + reviewUnitPrice(n) + " ₽/шт, итого " + (n * reviewUnitPrice(n)).toLocaleString("ru-RU") + " ₽.");
 }));
+
+// Калькулятор оценок перед пакетами (два слайдера работают независимо)
+(() => {
+  const root = document.getElementById("packagesCalc");
+  if (!root) return;
+  const range = root.querySelector("#packCalcRange");
+  const countEl = root.querySelector("#packCalcCount");
+  const unitEl = root.querySelector("#packCalcUnit");
+  const totalEl = root.querySelector("#packCalcTotal");
+  const priceEl = root.querySelector("#packCalcUnitPrice");
+  const order = root.querySelector("#packCalcOrder");
+  const nouns = { one:"отзыв", few:"отзыва", many:"отзывов", other:"отзыва" };
+  const plural = new Intl.PluralRules("ru");
+  const render = () => {
+    const n = Number(range.value);
+    const unit = reviewUnitPrice(n);
+    countEl.textContent = n.toLocaleString("ru-RU");
+    unitEl.textContent = nouns[plural.select(n)];
+    totalEl.textContent = (n * unit).toLocaleString("ru-RU") + " ₽";
+    priceEl.textContent = "по " + unit.toLocaleString("ru-RU") + " ₽ за отзыв";
+  };
+  range.addEventListener("input", render);
+  render();
+  order.addEventListener("click", () => {
+    const n = Number(range.value);
+    const unit = reviewUnitPrice(n);
+    prepareReviewOrder(n.toLocaleString("ru-RU") + " отзывов, " + unit + " ₽/шт, итого " + (n * unit).toLocaleString("ru-RU") + " ₽.");
+  });
+})();

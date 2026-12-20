@@ -42,6 +42,21 @@
 #packages .pack-card h3, #packages .pack-card .pack-description { align-self:center; }
 /* блок цифр — наравне с кнопкой (у кнопки margin-top:auto, она прижата к низу строки) */
 #packages .pack-card .pack-count, #packages .pack-card .pack-unit, #packages .pack-card .pack-price { align-self:end; }
+
+/* Калькулятор оценок перед пакетами */
+#packagesCalc .pack-calc { display:grid; gap:10px 28px; background:rgba(255,255,255,.6); border:1px solid rgba(84,143,224,.35); border-radius:30px; padding:24px 28px 28px; }
+#packagesCalc .pack-calc-controls { padding:26px 0 4px; }
+#packagesCalc .pack-calc-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px 28px; }
+#packagesCalc .pack-calc-num span, #packagesCalc .pack-calc-total span { display:block; font-size:32px; font-weight:700; line-height:1.15; color:#19354c; font-variant-numeric:tabular-nums; }
+#packagesCalc .pack-calc-num small, #packagesCalc .pack-calc-total small { display:block; margin-top:5px; font-size:13px; color:#52677e; }
+#packagesCalc #packCalcOrder { margin-left:auto; }
+#packagesCalc input.calc-range { height:36px; }
+#packagesCalc input.calc-range::-webkit-slider-thumb { width:32px; height:28px; margin-top:-10px; }
+@media(max-width:720px) {
+  #packagesCalc .pack-calc { padding:20px 18px 24px; }
+  #packagesCalc .pack-calc-row { flex-direction:column; align-items:stretch; text-align:center; }
+  #packagesCalc #packCalcOrder { margin-left:0; }
+}
 @media(max-width:720px) { #packages .pack-grid-gift { grid-template-columns:minmax(0,1fr); } #packages .pack-count, #packages .pack-unit, #packages .pack-price { font-size:21px; } }
 
 /* CTA с текстом: в frost-теме кнопка была кругом 52px с font-size:0 и стрелкой */
