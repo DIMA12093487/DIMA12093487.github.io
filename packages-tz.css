@@ -32,6 +32,8 @@
 #packages .pack-grid-gift .pack-card h3, #packages .pack-grid-gift .pack-unit, #packages .pack-grid-gift .pack-count, #packages .pack-grid-gift .pack-price { color:#fff; }
 #packages .pack-grid-gift .pack-unit small, #packages .pack-grid-gift .pack-count span, #packages .pack-grid-gift .pack-price small { color:#dbeafe; }
 #packages .pack-grid-gift .pack-description { color:#eaf3fd; }
+/* описание в одну строку, без искусственного переноса */
+#packages .pack-grid .pack-description { max-width:none; }
 #packages .pack-grid-gift .pack-card .btn { background:#fff; border-color:#fff; color:#19354c; }
 @media(hover:hover) and (pointer:fine) {
   #packages .pack-grid-gift .pack-card:hover .btn { background:#19354c; border-color:#19354c; color:#fff; }
@@ -63,6 +65,7 @@
       "footnote footnote footnote";
     gap:8px 14px; padding:22px 18px;
   }
+  #packages .pack-card .pack-count, #packages .pack-card .pack-unit, #packages .pack-card .pack-price { margin-top:12px; }
   #packages .pack-price { justify-self:start; border-top:0; padding-top:0; margin-top:0; }
   #packages .pack-card .btn { justify-self:stretch; width:100%; padding:13px 16px; }
   #packages .pack-limit { justify-self:start; text-align:left; }
